@@ -1,0 +1,50 @@
+name: Windows game
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check resources, run simulation, export and test Windows release
+        run: python tools/build.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: frostfang-release
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    needs: verify
+    permissions:
+      contents: write
+      actions: read
+    runs-on: windows-2022
+    steps:
+      - name: Download checked outputs from this run
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download $env:GITHUB_RUN_ID --repo $env:GITHUB_REPOSITORY --name frostfang-release --dir release
+          if ($LASTEXITCODE -ne 0) { throw "Artifact download failed" }
+          $files = (Get-ChildItem -LiteralPath release -File).FullName
+          gh release view $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --json tagName 2>$null
+          if ($LASTEXITCODE -eq 0) { Write-Output 'Release already staged or published.'; exit 0 }
+          $asset = Get-ChildItem -Path release/FROSTFANG-Windows-*.zip | Select-Object -First 1
+          Expand-Archive -LiteralPath $asset.FullName -DestinationPath notes
+          gh release create $env:GITHUB_REF_NAME @files --repo $env:GITHUB_REPOSITORY --verify-tag --title "FROSTFANG — The Lost Temple $env:GITHUB_REF_NAME" --notes-file notes/RELEASE_NOTES.md
