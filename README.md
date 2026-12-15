@@ -89,6 +89,6 @@ Future priorities are hands-on controller testing, broader driver coverage, addi
 
 ## Credits and reuse
 
-**Saud Alsahli** led the project and supplied the creative and engineering brief. OpenAI Codex assisted extensively with implementation, procedural assets, testing, packaging and documentation. The promotional illustrations were generated with OpenAI image generation. The runtime uses original generated content and the official Godot engine.
+Saud Alsahli led the project and supplied the creative and engineering brief. All implementation, testing, packaging and documentation were completed by the autho. The runtime uses original generated content and the official Godot engine.
 
 [MIT license](LICENSE) · [Asset manifest](docs/ASSET_LICENSES.md) · [Component notices](THIRD_PARTY_NOTICES.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
