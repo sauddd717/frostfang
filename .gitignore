@@ -1,0 +1,15 @@
+.godot/
+.import/
+build/
+dist/
+*.log
+*.tmp
+*.exe
+*.pck
+*.tpz
+*.zip
+__pycache__/
+.env
+export_credentials.cfg
+*.keystore
+*.pfx

@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.359 - Forward+ - Using Device #0: AMD - AMD Radeon RX 9070
+
+Frame 01-title (2560, 1440) at 0.0 : OK
+Frame 02-frostfang (2560, 1440) at 0.0 : OK
+Frame 03-graphics (2560, 1440) at 0.0 : OK
+Frame 04-jungle (2560, 1440) at 5.10973805247341 : OK
+Frame 05-guardians (2560, 1440) at 35.104403967862 : OK
+Frame 06-shield (2560, 1440) at 91.1294968225134 : OK
+Frame 07-leap (2560, 1440) at 138.073212122603 : OK
+Frame 08-live-performance (2560, 1440) at 191.121117539845 : OK
+Frame 09-magnet (2560, 1440) at 286.14845946434 : OK
+Frame 10-temple (2560, 1440) at 387.101316726135 : OK
+Frame 11-sanctum (2560, 1440) at 435.103491045165 : OK
+Frame 12-sprint (2560, 1440) at 598.223155623005 : OK
+Frame 13-kingdom (2560, 1440) at 746.174409042726 : OK
+Frame 14-islands (2560, 1440) at 831.173338443394 : OK
+Frame 15-time (2560, 1440) at 993.122354679736 : OK
+Frame 16-cavern (2560, 1440) at 1096.13781262076 : OK
+Frame 17-cascade (2560, 1440) at 1169.12379428604 : OK
+Frame 18-pause (2560, 1440) at 1485.1131414265 : OK
+Frame 19-final (2560, 1440) at 1634.65615275981 : OK
+Sampled intervals 13747 mean FPS 161.560349313054 p50 ms 6.049 p95 ms 11.5 p99 ms 16.316
